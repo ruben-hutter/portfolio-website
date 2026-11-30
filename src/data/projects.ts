@@ -9,7 +9,6 @@ export const projects: Project[] = [
   {
     slug: 'cvlt',
     tags: ['TypeScript', 'Next.js', 'Payload CMS', 'Tailwind CSS'],
-    github: 'https://github.com/ruben-hutter/cvlt-web',
     demo: 'https://cvlt.ch',
   },
   {
