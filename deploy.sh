@@ -6,7 +6,16 @@ export XDG_RUNTIME_DIR="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}"
 
 cd "$HOME/portfolio"
 
-git pull --ff-only
+# Bash reads scripts incrementally by byte offset, so a `git pull` that rewrites
+# deploy.sh mid-run would resume at a stale offset in the new file. Pull first,
+# then re-exec from the freshly pulled copy so the whole script runs from it.
+if [[ "${1:-}" != "--from-pull" ]]; then
+  old_head="$(git rev-parse HEAD)"
+  git pull --ff-only
+  if ! git diff --quiet "$old_head" HEAD -- deploy.sh; then
+    exec bash "$PWD/deploy.sh" --from-pull
+  fi
+fi
 
 # Keep the currently deployed image around so rollback.sh can restore it.
 if podman image exists localhost/portfolio:latest; then
