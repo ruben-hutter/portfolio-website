@@ -22,7 +22,7 @@ pnpm run dev
 
 Deploys run on the VPS `buba` via `~/portfolio/deploy.sh` (git pull, tag current image as `previous`, rebuild with `--pull-always`, restart, health check on `127.0.0.1:8081`). If the health check fails, `~/portfolio/rollback.sh` retags `previous` back to `latest`, restarts the service and checks health again.
 
-Dependency updates (npm/pnpm and the Docker base images in `Dockerfile`) are proposed weekly by Renovate (see `renovate.json`), without automerge.
+Dependency and base-image updates are reported weekly by the update checker on the VPS (homelab `vps/update-check`); rebuild with `deploy.sh` to pick them up after bumping lockfiles/Dockerfile.
 
 ## License
 
